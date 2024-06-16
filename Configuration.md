@@ -38,6 +38,9 @@ Fallback is a specific theme you would like to fallback to incase issue occurs w
 ### `suppress_messages`
 All `vim.notify` calls will not go through if this value is true. I would recommended leaving this as true if you use `:HuezLive` often and have notify-nvim installed, as it can be a bit overwhelming and distracting. If you use a different notification daemon, feel free to try turning this off and see if you'd rather have notifications enabled.
 
+### `exclude`
+A list of themes that come with neovim that not many people use and that are in my humble opinion, ugly.
+
 ### `picker`
 Allows you to customize different aspects of each picker freely. Each picker name reflects the command name, for example...
 ```lua
