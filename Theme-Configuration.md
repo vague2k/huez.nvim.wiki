@@ -8,6 +8,10 @@ require("huez").setup({
 
 Each of the theme files needs to be named after the theme(base theme name). You can find the name of your theme by checking the `huez` scheme selector. The theme file returns a table of type `Huez.ThemeConfig`. A sample is given below for `tokyonight`.
 
+If you notice, `set_theme` has a function signature of `fun(theme: string): boolean` and always ends in a `vim.cmd.colorscheme` call.
+
+This is to protect the colorscheme from being set, *(internally `pcall` is used along with value overriding)* to make sure that Huez falls back to the appropriate colorscheme if your config does not work.
+
 ```lua
 ---@type Huez.ThemeConfig
 local M = {
@@ -76,7 +80,3 @@ local M = {
     end,
 }
 ```
-
-If you notice, `set_theme` has a function signature of `fun(theme: string): boolean` and always ends in a `vim.cmd.colorscheme` call.
-
-This is to protect the colorscheme from being set, *(internally `pcall` is used along with value overriding)* to make sure that Huez falls back to the appropriate colorscheme if your config does not work.
